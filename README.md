@@ -66,15 +66,22 @@ CREATE DATABASE tpms_db;
 **Optional:** Run `setup.sql` in MySQL to create tables and load sample data (including admin user and demo students/companies/trainings).  
 If you skip this, the app will create tables on first run (`db.create_all()` in `app.py`); you will need to add an admin user manually.
 
-### 5. Configure database connection
+### 5. Configure database connection (no credentials in code)
 
-In `app.py`, set your MySQL user and password:
+Copy the example env file and add your MySQL credentials:
 
-```python
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+mysqlconnector://USERNAME:PASSWORD@localhost/tpms_db'
+```bash
+copy .env.example .env   # Windows
+# or: cp .env.example .env   # Linux/macOS
 ```
 
-If the password contains `@`, use `%40` in its place (e.g. `Pass@word` → `Pass%40word`).
+Edit `.env` and set:
+
+- `SECRET_KEY` — any random string for Flask sessions
+- `DATABASE_URI` — e.g. `mysql+mysqlconnector://root:YOUR_PASSWORD@localhost/tpms_db`  
+  If the password contains `@`, use `%40` (e.g. `Pass@word` → `Pass%40word`).
+
+The `.env` file is gitignored and will not be pushed to GitHub.
 
 ### 6. Run the application
 
