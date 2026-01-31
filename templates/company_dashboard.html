@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Company Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Welcome, {{ company.name }}</h2>
+<a href="{{ url_for('company_logout') }}" class="btn btn-secondary mb-3">Logout</a>
+
+<h4>Student Applications</h4>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Student USN</th>
+                <th>Name</th>
+                <th>Branch</th>
+                <th>CGPA</th>
+                <th>Status</th>
+                <th>Application Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for placement in placements %}
+            <tr>
+                <td>{{ placement.student.usn }}</td>
+                <td>{{ placement.student.name }}</td>
+                <td>{{ placement.student.branch }}</td>
+                <td>{{ placement.student.cgpa }}</td>
+                <td>
+                    <span class="badge {% if placement.status == 'Selected' %}bg-success{% elif placement.status == 'Applied' %}bg-warning{% else %}bg-danger{% endif %}">
+                        {{ placement.status }}
+                    </span>
+                </td>
+                <td>{{ placement.application_date }}</td>
+                <td>
+                    {% if placement.status == 'Applied' %}
+                        <a href="{{ url_for('company_decision', pid=placement.pid, decision='accept') }}" class="btn btn-success btn-sm">Accept</a>
+                        <a href="{{ url_for('company_decision', pid=placement.pid, decision='reject') }}" class="btn btn-danger btn-sm">Reject</a>
+                    {% else %}
+                        <span class="text-muted">No action</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %} 

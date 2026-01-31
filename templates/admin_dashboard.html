@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Students</h5>
+                <h2 class="card-text">{{ students|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Companies</h5>
+                <h2 class="card-text">{{ companies|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5 class="card-title">Active Trainings</h5>
+                <h2 class="card-text">{{ trainings|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <h5 class="card-title">Placement Drives</h5>
+                <h2 class="card-text">{{ placements|length }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Recent Placements</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Company</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for placement in placements[:5] %}
+                            <tr>
+                                <td>{{ placement.student.name }}</td>
+                                <td>{{ placement.company.name }}</td>
+                                <td>
+                                    <span class="badge {% if placement.status == 'Selected' %}bg-success{% elif placement.status == 'Applied' %}bg-warning{% else %}bg-danger{% endif %}">
+                                        {{ placement.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Upcoming Trainings</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Topic</th>
+                                <th>Trainer</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for training in trainings[:5] %}
+                            <tr>
+                                <td>{{ training.topic }}</td>
+                                <td>{{ training.trainer }}</td>
+                                <td>{{ training.date.strftime('%Y-%m-%d') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <a href="{{ url_for('students') }}" class="btn btn-primary w-100 mb-2">Manage Students</a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{{ url_for('companies') }}" class="btn btn-success w-100 mb-2">Manage Companies</a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{{ url_for('trainings') }}" class="btn btn-info w-100 mb-2">Manage Trainings</a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="{{ url_for('placements') }}" class="btn btn-warning w-100 mb-2">View Placements</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

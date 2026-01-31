@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Student Dashboard</h2>
+
+{% if notifications %}
+<div class="alert alert-info">
+    <h5>Notifications</h5>
+    <ul class="mb-0">
+        {% for notif in notifications %}
+        <li>
+            {{ notif.message }}
+            <small class="text-muted">({{ notif.created_at.strftime('%Y-%m-%d %H:%M') }})</small>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> {{ student.name }}</p>
+                <p><strong>USN:</strong> {{ student.usn }}</p>
+                <p><strong>Branch:</strong> {{ student.branch }}</p>
+                <p><strong>CGPA:</strong> {{ student.cgpa }}</p>
+                <p><strong>Email:</strong> {{ student.email }}</p>
+                <p><strong>Phone:</strong> {{ student.phone }}</p>
+                <p><strong>Skills:</strong> {{ student.skills }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Placement Status</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for placement in placements %}
+                            <tr>
+                                <td>{{ placement.company.name }}</td>
+                                <td>{{ placement.company.role }}</td>
+                                <td>
+                                    <span class="badge {% if placement.status == 'Selected' %}bg-success{% elif placement.status == 'Applied' %}bg-warning{% else %}bg-danger{% endif %}">
+                                        {{ placement.status }}
+                                    </span>
+                                </td>
+                                <td>{{ placement.application_date.strftime('%Y-%m-%d') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Available Companies</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Role</th>
+                                <th>Package</th>
+                                <th>Visit Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for company in companies %}
+                            <tr>
+                                <td>{{ company.name }}</td>
+                                <td>{{ company.role }}</td>
+                                <td>₹{{ company.package }} LPA</td>
+                                <td>{{ company.visit_date.strftime('%Y-%m-%d') }}</td>
+                                <td>
+                                    {% if company.cid not in applied_companies %}
+                                        <a href="{{ url_for('apply_company', cid=company.cid) }}" class="btn btn-primary btn-sm">Apply</a>
+                                    {% else %}
+                                        <button class="btn btn-secondary btn-sm" disabled>Applied</button>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <h4>Available Trainings</h4>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Topic</th>
+                    <th>Trainer</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for training in trainings %}
+                <tr>
+                    <td>{{ training.topic }}</td>
+                    <td>{{ training.trainer }}</td>
+                    <td>{{ training.date }}</td>
+                    <td>
+                        {% if training.tid in enrolled_tids %}
+                            <a href="{{ url_for('unenroll_training', tid=training.tid) }}" class="btn btn-danger btn-sm">Unenroll</a>
+                        {% else %}
+                            <a href="{{ url_for('enroll_training', tid=training.tid) }}" class="btn btn-success btn-sm">Enroll</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %} 

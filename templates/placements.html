@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Placements{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Placement Status</h2>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Student USN</th>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Application Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for placement in placements %}
+            <tr>
+                <td>{{ placement.usn }}</td>
+                <td>{{ placement.company_name }}</td>
+                <td>{{ placement.status }}</td>
+                <td>{{ placement.application_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

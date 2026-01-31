@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4 mb-4">Welcome to Training & Placement Management System</h1>
+    <p class="lead mb-4">Efficiently manage student training details, placement drives, and company data</p>
+</div>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-person-badge display-4 text-primary mb-3"></i>
+                <h4 class="card-title mb-2">Admin Portal</h4>
+                <p class="card-text">Manage students, companies, trainings, and placements. Access analytics and reports.</p>
+                <a href="{{ url_for('admin_login') }}" class="btn btn-primary w-100 mt-3">Admin Login</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-person-circle display-4 text-success mb-3"></i>
+                <h4 class="card-title mb-2">Student Portal</h4>
+                <p class="card-text">Register, view companies, apply for placements, enroll in trainings, and track your status.</p>
+                <a href="{{ url_for('student_login') }}" class="btn btn-success w-100 mt-3">Student Login</a>
+                <a href="{{ url_for('register') }}" class="btn btn-outline-success w-100 mt-2">Register</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-building display-4 text-info mb-3"></i>
+                <h4 class="card-title mb-2">Company Portal</h4>
+                <p class="card-text">Login to manage job postings, view student applications, and make placement decisions.</p>
+                <a href="{{ url_for('company_login') }}" class="btn btn-info w-100 mt-3">Company Login</a>
+                <a href="{{ url_for('company_register') }}" class="btn btn-outline-info w-100 mt-2">Register</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
